@@ -1,0 +1,10 @@
+{
+  "dataset": "MovieLens 100K",
+  "trained_at": "2026-06-13T19:49:37.295330+00:00",
+  "users": 943,
+  "movies": 1682,
+  "train_ratings": 80367,
+  "test_ratings": 19633,
+  "total_ratings": 100000,
+  "avg_rating": 3.53
+}

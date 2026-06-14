@@ -1,0 +1,26 @@
+{
+  "popularity": {
+    "label": "Popularity",
+    "precision_at_10": 0.1273,
+    "recall_at_10": 0.1047,
+    "users_evaluated": 926
+  },
+  "collaborative": {
+    "label": "Collaborative",
+    "precision_at_10": 0.2313,
+    "recall_at_10": 0.2585,
+    "users_evaluated": 926
+  },
+  "content": {
+    "label": "Content-Based",
+    "precision_at_10": 0.0272,
+    "recall_at_10": 0.0272,
+    "users_evaluated": 926
+  },
+  "hybrid": {
+    "label": "Hybrid",
+    "precision_at_10": 0.2302,
+    "recall_at_10": 0.2601,
+    "users_evaluated": 926
+  }
+}
