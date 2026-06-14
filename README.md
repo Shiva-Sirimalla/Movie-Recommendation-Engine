@@ -1,130 +1,203 @@
-# 🎬 Movie Recommendation Engine
+# Movie Recommendation Engine
 
-> **Fresher Portfolio Project** — A complete Python ML application built to help you land entry-level roles in Python Development, Machine Learning, and Data Analysis.
+An end-to-end **movie recommendation system** built with Python and Streamlit. Trained on the [MovieLens 100K](https://grouplens.org/datasets/movielens/100k/) dataset with four machine learning algorithms, explainable recommendations, and interactive evaluation dashboards.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
-![Fresher](https://img.shields.io/badge/Level-Fresher%20%2F%20Entry-orange)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-red)
-![Tests](https://img.shields.io/badge/Tests-11%20passing-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="scikit-learn"/>
+  <img src="https://img.shields.io/badge/Tests-11%20passing-success?style=flat" alt="Tests"/>
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat" alt="License"/>
+</p>
 
----
-
-## Why this project for fresher roles?
-
-Most fresher portfolios have calculators or to-do apps. **This project shows:**
-
-- You can work with **real datasets** (MovieLens 100K)
-- You understand **machine learning basics** (4 algorithms)
-- You can build **interactive applications** (Streamlit)
-- You write **tested, structured code** (11 unit tests)
-- You can **explain your work** (Explainable AI + portfolio page)
-
-### Roles this fits
-
-| Role | What this project proves |
-|------|-------------------------|
-| **Python Developer (Fresher)** | Python, project structure, APIs, testing |
-| **ML Engineer (Fresher)** | Algorithms, evaluation, scikit-learn |
-| **Data Analyst (Fresher)** | pandas, visualization, data pipeline |
-| **Software Engineer (Fresher)** | End-to-end product, CI, documentation |
+<p align="center">
+  <a href="https://github.com/Shiva-Sirimalla/Movie-Recommendation-Engine"><strong>View on GitHub</strong></a>
+</p>
 
 ---
 
-## Resume bullet (copy-paste)
+## Overview
 
-> Developed a Movie Recommendation Engine using Python and scikit-learn on the MovieLens 100K dataset (100K ratings, 1,682 movies). Implemented 4 ML algorithms (Collaborative Filtering, Content-Based, Popularity, Hybrid) achieving 23% Precision@10. Built an interactive Streamlit web app with explainable AI, algorithm comparison, and genre taste profiling. Wrote 11 unit tests.
+This project simulates how platforms like Netflix suggest movies to users. It downloads real viewer ratings, trains multiple recommendation models, evaluates their accuracy, and serves personalized movie picks through a web interface — with human-readable explanations for every suggestion.
+
+**Author:** [Shiva Sirimalla](https://github.com/Shiva-Sirimalla)
 
 ---
 
-## Quick start
+## Features
 
-```powershell
-cd E:\recommendation-engine
+- **4 ML algorithms** — Popularity, Collaborative Filtering, Content-Based, Hybrid
+- **Explainable AI** — every recommendation shows *why* it was picked
+- **Algorithm Battle** — compare all models side-by-side for the same user
+- **Taste Profile** — interactive genre radar chart per viewer
+- **Live ratings** — session ratings instantly influence recommendations
+- **Model evaluation** — Precision@10 and Recall@10 on held-out test data
+- **CSV export** — download recommendation results
+- **Unit tests** — 11 automated tests with GitHub Actions CI
+
+---
+
+## Tech Stack
+
+| Category | Tools |
+|----------|-------|
+| Language | Python 3.10+ |
+| ML | scikit-learn, NumPy, pandas |
+| UI | Streamlit, Plotly |
+| Data | MovieLens 100K |
+| Testing | pytest |
+| CI | GitHub Actions |
+
+---
+
+## Dataset
+
+| Property | Value |
+|----------|-------|
+| Name | MovieLens 100K |
+| Ratings | 100,000 |
+| Movies | 1,682 |
+| Users | 943 |
+| Avg rating | 3.53 / 5 |
+
+---
+
+## Model Performance
+
+Evaluated on 19,633 held-out test ratings (liked = rating ≥ 4★).
+
+| Model | Precision@10 | Recall@10 |
+|-------|:------------:|:---------:|
+| **Collaborative** | **23.1%** | 25.9% |
+| **Hybrid** | 23.0% | **26.0%** |
+| Popularity | 12.7% | 10.5% |
+| Content-Based | 2.7% | 2.7% |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or higher
+- Git
+
+### Installation
+
+```bash
+git clone https://github.com/Shiva-Sirimalla/Movie-Recommendation-Engine.git
+cd Movie-Recommendation-Engine
 python -m venv venv
+```
+
+**Windows**
+```powershell
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+**macOS / Linux**
+```bash
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Train models
+
+Downloads MovieLens 100K automatically on first run.
+
+```bash
 python -m src.train
+```
+
+### Run the app
+
+```bash
 python run_app.py
 ```
 
-Open **http://localhost:8501** → Go to **Fresher Portfolio** page first
+Open **http://localhost:8501** in your browser.
 
 ---
 
-## App walkthrough
+## App Pages
 
-| Page | Use in interview |
-|------|-----------------|
+| Page | Description |
+|------|-------------|
 | **Fresher Portfolio** | Skills, resume bullets, interview Q&A |
-| **Home** | Project overview + model leaderboard |
-| **Rate Movies** | Show live personalization |
-| **Smart Recommendations** | Explainable AI demo |
-| **Metrics** | ML evaluation charts |
-| **Algorithm Battle** | Compare 4 models live |
-| **Taste Profile** | Genre radar visualization |
+| **Home** | Dataset stats and model leaderboard |
+| **Rate Movies** | Search, filter, and rate movies live |
+| **Smart Recommendations** | Personalized picks with explainable AI |
+| **Metrics** | Precision@10 / Recall@10 charts |
+| **Algorithm Battle** | Compare 4 models head-to-head |
+| **Taste Profile** | Genre radar and movie similarity explorer |
 
 ---
 
-## Skills you'll demonstrate
-
-- **Python** — modules, OOP, virtual environments
-- **Machine Learning** — collaborative filtering, TF-IDF, hybrid models
-- **Data Analysis** — pandas, cleaning, train/test split
-- **Visualization** — Plotly bar charts, radar charts
-- **Web Development** — Streamlit multipage app
-- **Software Engineering** — tests, Git, CI/CD, documentation
-
----
-
-## Project structure
+## Project Structure
 
 ```
-recommendation-engine/
-├── streamlit_app.py       # Start here
-├── pages/                 # 7 app pages
-├── app/                   # UI helpers + fresher constants
-├── src/                   # ML pipeline (data, models, train)
-├── tests/                 # 11 unit tests
-├── FRESHER_GUIDE.md       # Complete fresher interview guide
-├── PORTFOLIO.md           # How to present in interviews
-└── ARCHITECTURE.md        # Technical details
+Movie-Recommendation-Engine/
+├── streamlit_app.py          # App entry point
+├── run_app.py                # Launcher script
+├── pages/                    # Streamlit UI pages
+├── app/                      # Shared UI components
+├── src/
+│   ├── data/                 # Dataset download & preprocessing
+│   ├── models/               # Recommendation algorithms
+│   ├── evaluation/           # Ranking metrics
+│   ├── explain.py            # Explainable AI engine
+│   └── train.py              # Training pipeline
+├── tests/                    # Unit tests
+├── data/processed/           # Processed datasets & metrics
+└── models/                   # Trained model (generated)
 ```
 
 ---
 
-## Model results (mention in interviews)
+## How It Works
 
-| Algorithm | Precision@10 | Best for |
-|-----------|-------------|----------|
-| Collaborative | **23.1%** | Similar users |
-| Hybrid | 23.0% | Balanced picks |
-| Popularity | 12.7% | New users |
-| Content-Based | 2.7% | Genre matching |
+```
+MovieLens 100K  →  Preprocess  →  Train 4 Models  →  Evaluate  →  Streamlit UI
+                                        ↑
+                              Live user ratings
+```
 
----
-
-## Fresher interview tips
-
-Read **[FRESHER_GUIDE.md](FRESHER_GUIDE.md)** for:
-- 30-second elevator pitch
-- HR vs technical interview scripts
-- Common questions & answers
-- LinkedIn post template
-- GitHub + Streamlit Cloud deployment
+| Algorithm | Method |
+|-----------|--------|
+| **Popularity** | Top-rated movies with minimum rating threshold |
+| **Collaborative** | User-based filtering with cosine similarity (k=20) |
+| **Content-Based** | TF-IDF genre similarity, rating-weighted |
+| **Hybrid** | 70% collaborative + 30% content-based blend |
 
 ---
 
 ## Development
 
-```powershell
-pytest                  # Run tests
-python -m src.train     # Train models
-python run_app.py       # Launch app
+```bash
+pytest                  # Run all tests
+python -m src.train     # Retrain models
+streamlit run streamlit_app.py
 ```
+
+---
+
+## Documentation
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — technical architecture
+- [FRESHER_GUIDE.md](FRESHER_GUIDE.md) — interview preparation guide
+- [PORTFOLIO.md](PORTFOLIO.md) — how to present this project
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
+
+MovieLens data courtesy of [GroupLens Research](https://grouplens.org/datasets/movielens/100k/).
+
+---
+
+<p align="center">
+  Built with Python & Streamlit · <a href="https://github.com/Shiva-Sirimalla/Movie-Recommendation-Engine">Shiva-Sirimalla/Movie-Recommendation-Engine</a>
+</p>
